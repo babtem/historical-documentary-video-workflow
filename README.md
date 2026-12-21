@@ -1,61 +1,48 @@
 # Historical Documentary Video Workflow
 
-Create a documentary that explains **the history of a subject and how it was built**, using a photorealistic presenter introduction followed by animated watercolor scenes.
+Create a documentary explaining the history of a subject and how it was built. Use realistic historical scenes from AI-generated images and free stock images. Do not include a presenter introduction.
 
 ## Requirements
 
-- A browser-capable agent that can follow the instructions in `SYSTEM_PROMPT.md`.
-- Access to [VideoExpress](https://app.videoexpress.ai/) and [CloneVoice](https://app.clonevoice.ai/), with generation access available.
-- Sign in when prompted. The workflow uses the agent's visible built-in browser unless you authorize another browser.
+- A browser-capable agent that follows `SYSTEM_PROMPT.md`.
+- VideoExpress generation access.
+- Narration from VideoExpress voice or Google AI voice. Do not use CloneVoice.
+- Stock images licensed for the intended use; record source URLs and attribution requirements.
 
-This folder contains instructions for browser automation. It is not a standalone executable or a direct API workflow.
+This repository contains browser automation instructions. It is not a standalone executable or direct API workflow.
 
 ## How to use
 
-1. Load `SYSTEM_PROMPT.md` as the instructions for your browser automation agent, or ask the agent to read and follow that file.
-2. Start the workflow. It asks four questions together:
+1. Load `SYSTEM_PROMPT.md` as instructions for your browser automation agent.
+2. Provide the topic or script, aspect ratio, duration, and voice preference.
+3. The agent researches the topic, writes narration, gathers realistic visuals, creates narration, and assembles the timeline in VideoExpress.
+4. Save the project and select Export Video. Do not download or publish the video.
 
-   | Question | Default |
-   |---|---|
-   | Idea/Script | Supply a historical topic or your own script |
-   | Character | Daniel Reed, a fictional male presenter with a calm American English voice |
-   | Ratio | Landscape 16:9; Vertical 9:16 is also supported |
-   | Duration | 60 seconds total, up to 5 minutes |
+| Input | Default |
+|---|---|
+| Idea/Script | Supply a historical topic or your own script |
+| Aspect ratio | Landscape 16:9; vertical 9:16 is supported |
+| Duration | 60 seconds, up to 5 minutes |
+| Narration voice | VideoExpress voice; Google AI voice as an alternative |
 
-3. Reply with your choices. For example:
+Example: `Topic: Explain the history of medieval London Bridge and how it was built. Ratio: Landscape. Duration: 120 seconds. Voice: VideoExpress.`
 
-   ```text
-   Idea/Script: Explain the history of medieval London Bridge and how it was built.
-   Character: Keep the default.
-   Ratio: Landscape.
-   Duration: 120 seconds.
-   ```
+## Visual approach
 
-4. Let the agent complete generation and timeline assembly. It saves the project and clicks **Export Video**, then stops. It does not download the video.
+Use photorealistic, historically grounded scenes. Combine generated images with free stock images that fit the period, location, materials, tools, clothing, and architecture. Use stock images only when their license allows the intended use and keep a source and attribution list. Do not use watercolor or illustration styles. Use image-to-video or camera motion where appropriate. Keep scenes varied and connected to the narration.
 
-## What it creates
+## Narration and timing
 
-**Presenter intro — at least 20 seconds:** A character sheet establishes the presenter. The agent saves it to My AI Images, uses it as a consistent-character reference for a location scene, then generates speaking clips with the same voice description. The intro gives context and introduces the history and construction story.
+Create one complete narration track using VideoExpress text-to-speech or Google AI voice. Never use CloneVoice. Reuse the finished narration unchanged; do not regenerate, cut, trim silence, or change playback speed to force a target runtime. Align visuals to the narration and extend video coverage to the audio clip's right edge. Trim only excess video after narration ends.
 
-**Historical documentary:** Ethan Sterling narration is created in CloneVoice. Watercolor-and-ink visuals illustrate who, when and why, followed by materials, tools, transport and building methods. Clothing, equipment and architecture follow the subject's period and location.
+## Editing preferences
 
-**Active multi-shot clips:** Prompts use `Total duration` and timed `SHOT 1 / SHOT 2 / SHOT 3` sections, with hard cuts and distinct camera angles. Workers carry, pour, place, compact and build through connected actions. Asset IDs and internal labels stay out of generation text; subtitles and visible shot labels are not requested.
+- No presenter intro, presenter character, talking-head shot, or avatar segment. Begin with a compelling historical visual and narration.
+- Keep generated and stock imagery realistic and period appropriate.
+- Mute documentary source audio beneath narration when needed.
+- Do not add subtitles or visible shot labels unless requested.
+- Reuse completed assets when resuming production.
+- Do not use routine playback QA or unrequested Share actions.
+- Save the project and stop after selecting Export Video; do not download or publish it.
 
-## Audio and video timing
-
-The requested duration guides the initial script. Once narration is completed, it is reused unchanged: no repeated generation, audio cuts, silence trimming or speed changes to force a target runtime.
-
-The narration starts after the actual intro endpoint. Video coverage extends to the audio clip's right edge. To remove excess footage, the agent places the playhead at that edge, selects the last video clip, clicks **Cut**, and deletes only the excess right-hand video chunk. The final length therefore follows the completed audio plus intro and can differ slightly from the initial estimate.
-
-## Working preferences
-
-- No routine audio/video playback QA or unrequested Share actions.
-- Presenter speech stays audible; documentary clip audio is muted beneath the narration.
-- Reuse completed assets when resuming a production.
-- Edit instructions in place; do not create timestamped backup prompts or unnecessary reports.
-- Generated visuals and voice consistency can vary. Review the saved result before publishing.
-
-## Files
-
-- [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) — instructions the automation agent follows.
-- `README.md` — this short usage guide.
+Review generated visuals, factual accuracy, and stock-image licensing before publishing.
